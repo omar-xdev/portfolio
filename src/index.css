@@ -1,0 +1,1481 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f9f9f9;
+  --surface: #ffffff;
+  --surface-muted: #f3f3f3;
+  --ink: #1c1c1c;
+  --ink-secondary: #5e5e5e;
+  --ink-muted: #737373;
+  --obsidian: #1c1c1c;
+  --obsidian-deep: #141414;
+  --obsidian-soft: #222222;
+  --forest: #054626;
+  --forest-accent: #005840;
+  --lime: #e5ff33;
+  --lime-hover: #dcf724;
+  --lime-soft: #efffa6;
+  --hairline: rgba(28, 28, 28, 0.09);
+  --hairline-dark: rgba(255, 255, 255, 0.1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-display: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-ui: "Inter", system-ui, -apple-system, sans-serif;
+  --font-kicker: "Geist Mono", ui-monospace, monospace;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  /* Exact Atlas frosted folder SVG masks (wide + tall, LTR & RTL mirrored) */
+  --fc-mask-wide: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 440' preserveAspectRatio='none'%3E%3Cpath d='M0,44 C0,20 20,0 44,0 L420,0 C450,0 462,12 478,32 C494,53 508,65 538,65 L676,65 C700,65 720,85 720,109 L720,396 C720,420 700,440 676,440 L44,440 C20,440 0,420 0,396 Z'/%3E%3C/svg%3E");
+  --fc-mask-wide-rtl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 440' preserveAspectRatio='none'%3E%3Cpath d='M720,44 C720,20 700,0 676,0 L300,0 C270,0 258,12 242,32 C226,53 212,65 182,65 L44,65 C20,65 0,85 0,109 L0,396 C0,420 20,440 44,440 L676,440 C700,440 720,420 720,396 Z'/%3E%3C/svg%3E");
+  --fc-mask-tall: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 840 660' preserveAspectRatio='none'%3E%3Cpath d='M0,44 C0,20 20,0 44,0 L380,0 C412,0 426,14 444,36 C462,60 478,80 510,80 L796,80 C820,80 840,100 840,124 L840,616 C840,640 820,660 796,660 L44,660 C20,660 0,640 0,616 Z'/%3E%3C/svg%3E");
+  --fc-mask-tall-rtl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 840 660' preserveAspectRatio='none'%3E%3Cpath d='M840,44 C840,20 820,0 796,0 L460,0 C428,0 414,14 396,36 C378,60 362,80 330,80 L44,80 C20,80 0,100 0,124 L0,616 C0,640 20,660 44,660 L796,660 C820,660 840,640 840,616 Z'/%3E%3C/svg%3E");
+
+  /* FAQ front pocket curved tab mask (LTR & RTL mirrored) */
+  --faq-mask-ltr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 120' preserveAspectRatio='none'%3E%3Cpath d='M0,26 C0,11 11,0 26,0 L165,0 C186,0 198,8 210,20 C222,32 234,38 256,38 L694,38 C709,38 720,49 720,64 L720,94 C720,109 709,120 694,120 L26,120 C11,120 0,109 0,94 Z'/%3E%3C/svg%3E");
+  --faq-mask-rtl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 120' preserveAspectRatio='none'%3E%3Cpath d='M720,26 C720,11 709,0 694,0 L555,0 C534,0 522,8 510,20 C498,32 486,38 464,38 L26,38 C11,38 0,49 0,64 L0,94 C0,109 11,120 26,120 L694,120 C709,120 720,109 720,94 Z'/%3E%3C/svg%3E");
+}
+
+html[lang="ar"] {
+  --font-display: "Alexandria", "Almarai", system-ui, sans-serif;
+  --font-body: "Almarai", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-ui: "IBM Plex Sans Arabic", "Almarai", system-ui, sans-serif;
+  --font-kicker: "Noto Kufi Arabic", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "Geist Mono", "IBM Plex Sans Arabic", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  html[lang="en"] h1,
+  html[lang="en"] h2,
+  html[lang="en"] .font-display {
+    letter-spacing: -0.035em;
+  }
+
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] .font-display,
+  html[lang="ar"] .font-kicker {
+    letter-spacing: 0 !important;
+  }
+
+  button,
+  nav,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-ui);
+  }
+}
+
+.font-kicker {
+  font-family: var(--font-kicker);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Exact Atlas Highlighted Gradient Rotating Word (.rw-text / .rw-hl / .rw-caret) */
+.rw-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  isolation: isolate;
+}
+
+.rw-text {
+  background: linear-gradient(90deg, #005840, #2e7d32);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rw-hl {
+  position: absolute;
+  inset: 0.1em -0.06em 0.02em;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(231, 255, 37, 0.06), rgba(231, 255, 37, 0.36));
+  transition: clip-path 0.55s var(--ease-out);
+}
+
+.rw-hl-dark {
+  position: absolute;
+  inset: 0.08em -0.06em 0.02em;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(229, 255, 51, 0.04), rgba(229, 255, 51, 0.2));
+}
+
+html[dir="rtl"] .rw-hl {
+  background: linear-gradient(270deg, rgba(231, 255, 37, 0.06), rgba(231, 255, 37, 0.36));
+}
+
+html[dir="rtl"] .rw-hl-dark {
+  background: linear-gradient(270deg, rgba(229, 255, 51, 0.04), rgba(229, 255, 51, 0.2));
+}
+
+/* Architectural subtle grid backdrops matching Atlas reference */
+.bg-grid-forest {
+  background-color: var(--forest);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.bg-grid-obsidian {
+  background-color: #141414;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.042) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-grid-footer {
+  background-color: #1c1c1c;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-grid-slate-grey {
+  background-color: #262928;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Editorial warm gold accent on "Al-Sarori" with progressive brush reveal */
+.hero-gold-surname {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.hero-gold-ink {
+  position: relative;
+  color: #1c1c1c;
+  background-image: linear-gradient(105deg, #b88b0e 0%, #d4a826 52%, #9a7409 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes hero-gold-sweep-in {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.25;
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-gold-sweep-in-rtl {
+  0% {
+    clip-path: inset(0 0 0 100%);
+    opacity: 0.25;
+  }
+  100% {
+    clip-path: inset(0 0 0 0%);
+    opacity: 1;
+  }
+}
+
+.hero-gold-sweep {
+  position: absolute;
+  inset: 0.12em -0.06em 0.04em;
+  z-index: -1;
+  border-radius: 5px;
+  background: linear-gradient(90deg, rgba(212, 168, 38, 0.12), rgba(212, 168, 38, 0.28));
+  animation: hero-gold-sweep-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+html[dir="rtl"] .hero-gold-sweep {
+  inset: 0.06em -0.08em -0.04em;
+  background: linear-gradient(270deg, rgba(212, 168, 38, 0.12), rgba(212, 168, 38, 0.28));
+  animation-name: hero-gold-sweep-in-rtl;
+}
+
+/* Choreographed hero vertical reveal (restrained, editorial pacing) */
+@keyframes identity-step-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.identity-stagger-1 { animation: identity-step-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both; }
+.identity-stagger-2 { animation: identity-step-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+.identity-stagger-3 { animation: identity-step-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+.identity-stagger-4 { animation: identity-step-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
+.identity-stagger-5 { animation: identity-step-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both; }
+
+/* Kinetic role typography transition inside the Digital Identity Display */
+@keyframes kinetic-role-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+    letter-spacing: 0.12em;
+    clip-path: inset(0 0 100% 0);
+  }
+  65% {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.04em;
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+.kinetic-role-enter {
+  animation: kinetic-role-slide 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Zero-rerender 3D tilt driven cleanly via CSS custom properties */
+.digital-chassis {
+  transform: perspective(960px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* ============================================================================
+   EXACT ATLAS HERO CONTINUOUS SCALING WAAPI CAROUSEL (.hero-strip / .hero-card)
+   ============================================================================ */
+.atlas-hero-strip {
+  --w: 44vw;
+  --fo: 0%;
+  --fi: calc(50% - 0.5 * var(--w) - 11px);
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent var(--fo),
+    #000 var(--fi),
+    #000 calc(100% - var(--fi)),
+    transparent calc(100% - var(--fo))
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent var(--fo),
+    #000 var(--fi),
+    #000 calc(100% - var(--fi)),
+    transparent calc(100% - var(--fo))
+  );
+}
+
+@media (min-width: 641px) {
+  .atlas-hero-strip {
+    --w: clamp(185px, calc((100vw - 66px - 4.8vw) / 5), 268px);
+    --fo: max(0%, calc(50% - 3.5 * var(--w) - 33px));
+    --fi: calc(50% - 2.5 * var(--w) - 33px);
+  }
+}
+
+.hero-row-flow {
+  position: relative;
+  width: 100%;
+  height: calc(var(--w) * 1.41);
+  display: block;
+  touch-action: pan-y;
+}
+
+.hero-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  height: calc(var(--w) * 1.41);
+  margin: calc(var(--w) * -0.705) 0 0 calc(var(--w) * -0.5);
+  overflow: hidden;
+  border-radius: 16px;
+  background: #ececec;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32),
+    0 16px 34px -20px rgba(20, 24, 22, 0.25);
+  will-change: transform;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+@media (min-width: 641px) {
+  .hero-card {
+    border-radius: 22px;
+  }
+}
+
+.hero-face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.hero-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-card-scrim {
+  position: absolute;
+  inset: auto 0 0 0;
+  background: linear-gradient(to top, rgba(14, 16, 15, 0.86) 0%, rgba(14, 16, 15, 0.32) 60%, transparent 100%);
+  padding: 20px 14px 12px;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  text-align: start;
+}
+
+.hero-card:hover .hero-card-scrim,
+.hero-card:focus-visible .hero-card-scrim {
+  opacity: 1;
+}
+
+.hf {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.hf-t {
+  height: 24px;
+  bottom: auto;
+  background: linear-gradient(180deg, #f9f9f9, rgba(249, 249, 249, 0));
+}
+
+.hf-b {
+  height: 24px;
+  top: auto;
+  background: linear-gradient(0deg, #f9f9f9, rgba(249, 249, 249, 0));
+}
+
+.hf-i {
+  width: 28px;
+}
+
+.hero-card[data-side="l"] .hf-i {
+  left: auto;
+  right: 0;
+  background: linear-gradient(90deg, rgba(249, 249, 249, 0), #f9f9f9);
+}
+
+.hero-card[data-side="r"] .hf-i {
+  right: auto;
+  left: 0;
+  background: linear-gradient(90deg, #f9f9f9, rgba(249, 249, 249, 0));
+}
+
+/* ============================================================================
+   EXACT ATLAS FROSTED FOLDER CARDS (.fc / .fc-plate / .fc-file / .fc-panel)
+   ============================================================================ */
+.fc {
+  container-type: inline-size;
+  display: block;
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+}
+
+.fc-plate {
+  --fw: 30cqw;
+  --ft: 22.5cqw;
+  --sx: 18cqw;
+  --sy: 2.5cqw;
+  --cy: -7.5cqw;
+  --osx: 23cqw;
+  --osy: -11cqw;
+  --ocy: -16cqw;
+  --jump: -3cqw;
+  aspect-ratio: 5 / 4;
+  background: #f3f3f3;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s var(--ease-out);
+}
+
+.fc:active .fc-plate {
+  transform: scale(0.98);
+}
+
+.fc-back,
+.fc-panel,
+.fc-shadow {
+  position: absolute;
+}
+
+.fc-back {
+  z-index: 1;
+  background: #e4e4e4;
+  border-radius: clamp(12px, 3cqw, 20px);
+  width: 64cqw;
+  height: 34cqw;
+  top: 25cqw;
+  left: 18cqw;
+}
+
+.fc-file {
+  z-index: 2;
+  left: calc(50% - var(--fw) / 2);
+  top: var(--ft);
+  width: var(--fw);
+  aspect-ratio: 4 / 5;
+  transform: translate3d(var(--x, 0), var(--y, 0), 0) rotate(var(--r, 0deg));
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--fd, 0s);
+  border: clamp(4px, 1.1cqw, 6px) solid #ffffff;
+  border-radius: clamp(10px, 2.6cqw, 16px);
+  position: absolute;
+  overflow: hidden;
+  box-shadow: 0 12px 28px -14px rgba(28, 28, 28, 0.45);
+  background: #1c1c1c;
+}
+
+.fc-file-l {
+  --x: calc(var(--sx) * -1);
+  --y: var(--sy);
+  --r: -12deg;
+  --fd: 0s;
+}
+
+.fc-file-c {
+  z-index: 3;
+  --x: 0px;
+  --y: var(--cy);
+  --r: 0deg;
+  --fd: 40ms;
+}
+
+.fc-file-r {
+  --x: var(--sx);
+  --y: var(--sy);
+  --r: 12deg;
+  --fd: 80ms;
+}
+
+/* Subtle top chrome dots on the emerging interface preview cards */
+.fc-file-chrome {
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  z-index: 4;
+  width: 24px;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+/* Continuous rhythmic emergence + tactile micro-tremor every 0.5s beat across folders */
+@keyframes fc-emerge-l {
+  0%, 100% {
+    --x: calc(var(--sx) * -1);
+    --y: var(--sy);
+    --r: -12deg;
+  }
+  18% {
+    --x: calc(var(--osx) * -0.82);
+    --y: calc(var(--osy) + 2cqw);
+    --r: -16.5deg;
+  }
+  26% {
+    --x: calc(var(--osx) * -0.86);
+    --y: calc(var(--osy) + 0.5cqw);
+    --r: -14.5deg;
+  }
+  34% {
+    --x: calc(var(--osx) * -0.84);
+    --y: calc(var(--osy) + 1.5cqw);
+    --r: -17.5deg;
+  }
+  52% {
+    --x: calc(var(--sx) * -1);
+    --y: var(--sy);
+    --r: -12deg;
+  }
+}
+
+@keyframes fc-emerge-c {
+  0%, 100% {
+    --y: var(--cy);
+    --r: 0deg;
+  }
+  20% {
+    --y: calc(var(--ocy) - 1.5cqw);
+    --r: -1.6deg;
+  }
+  28% {
+    --y: calc(var(--ocy) - 3cqw);
+    --r: 1.8deg;
+  }
+  36% {
+    --y: calc(var(--ocy) - 2cqw);
+    --r: -1.1deg;
+  }
+  55% {
+    --y: var(--cy);
+    --r: 0deg;
+  }
+}
+
+@keyframes fc-emerge-r {
+  0%, 100% {
+    --x: var(--sx);
+    --y: var(--sy);
+    --r: 12deg;
+  }
+  22% {
+    --x: calc(var(--osx) * 0.84);
+    --y: calc(var(--osy) + 2cqw);
+    --r: 16.5deg;
+  }
+  30% {
+    --x: calc(var(--osx) * 0.88);
+    --y: calc(var(--osy) + 0.5cqw);
+    --r: 14.5deg;
+  }
+  38% {
+    --x: calc(var(--osx) * 0.85);
+    --y: calc(var(--osy) + 1.5cqw);
+    --r: 17.5deg;
+  }
+  58% {
+    --x: var(--sx);
+    --y: var(--sy);
+    --r: 12deg;
+  }
+}
+
+@property --x {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --y {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --r {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.fc-live:not(:hover):not(:focus-visible) .fc-file-l {
+  animation: fc-emerge-l 2.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: calc(var(--fc-stagger, 0s) + 0s);
+}
+
+.fc-live:not(:hover):not(:focus-visible) .fc-file-c {
+  animation: fc-emerge-c 2.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: calc(var(--fc-stagger, 0s) + 0.25s);
+}
+
+.fc-live:not(:hover):not(:focus-visible) .fc-file-r {
+  animation: fc-emerge-r 2.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: calc(var(--fc-stagger, 0s) + 0.5s);
+}
+
+/* Freeze continuous folder animation offscreen so scroll stays 60fps everywhere */
+.fc-item[data-inview="false"] .fc-live .fc-file {
+  animation-play-state: paused !important;
+}
+
+.fc-shadow {
+  z-index: 1;
+  border-radius: 28px;
+  width: 66cqw;
+  height: 26cqw;
+  bottom: 7cqw;
+  left: 17cqw;
+  box-shadow: 0 22px 38px -22px rgba(28, 28, 28, 0.28);
+}
+
+.fc-shadow::after {
+  content: "";
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 32px 52px -24px rgba(28, 28, 28, 0.34);
+}
+
+.fc-panel {
+  z-index: 5;
+  width: 72cqw;
+  height: 44cqw;
+  bottom: 7cqw;
+  left: 14cqw;
+  backdrop-filter: blur(8px) saturate(1.2);
+  -webkit-backdrop-filter: blur(8px) saturate(1.2);
+  background: linear-gradient(rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.9));
+  mask: var(--fc-mask-wide) 0 0 / 100% 100% no-repeat;
+  -webkit-mask: var(--fc-mask-wide) 0 0 / 100% 100% no-repeat;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[dir="rtl"] .fc-panel {
+  mask: var(--fc-mask-wide-rtl) 0 0 / 100% 100% no-repeat;
+  -webkit-mask: var(--fc-mask-wide-rtl) 0 0 / 100% 100% no-repeat;
+}
+
+.fc-outline {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.72);
+  stroke-width: 1.5px;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fc-outline path {
+  vector-effect: non-scaling-stroke;
+}
+
+.fc-outline-tall {
+  display: none;
+}
+
+.fc-info {
+  position: absolute;
+  top: 6.8%;
+  inset-inline-start: 6.5%;
+  inset-inline-end: 8%;
+}
+
+.fc-name {
+  font-family: var(--font-display);
+  color: #1c1c1c;
+  font-size: clamp(13.5px, 2.75cqw, 18.5px);
+  font-weight: 600;
+  line-height: 1.2;
+  max-width: 62%;
+}
+
+.fc-sub {
+  margin-top: 8px;
+  color: #5e5e5e;
+  font-size: clamp(12px, 2.2cqw, 14.5px);
+  line-height: 1.38;
+  max-width: 78%;
+}
+
+.fc-badge {
+  font-family: var(--font-mono);
+  color: #5e5e5e;
+  font-size: clamp(11px, 2cqw, 12px);
+  line-height: 1;
+  position: absolute;
+  bottom: 8%;
+  inset-inline-start: 6.5%;
+}
+
+.fc-btn {
+  aspect-ratio: 1;
+  background: #1c1c1c;
+  color: #ffffff;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(40px, 9.4cqw, 56px);
+  position: absolute;
+  bottom: 7%;
+  inset-inline-end: 4.5%;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+}
+
+@container (max-width: 479px) {
+  .fc-plate {
+    --fw: 34cqw;
+    --ft: 38.5cqw;
+    --sx: 22cqw;
+    --sy: 3cqw;
+    --cy: -8cqw;
+    --osx: 24cqw;
+    --osy: -14cqw;
+    --ocy: -21cqw;
+    --jump: -4cqw;
+    aspect-ratio: 5 / 5.4;
+  }
+  .fc-back {
+    width: 74cqw;
+    height: 48cqw;
+    top: 41cqw;
+    left: 13cqw;
+  }
+  .fc-shadow {
+    width: 78cqw;
+    height: 40cqw;
+    bottom: 7cqw;
+    left: 11cqw;
+  }
+  .fc-panel {
+    width: 84cqw;
+    height: 62cqw;
+    bottom: 7cqw;
+    left: 8cqw;
+    mask-image: var(--fc-mask-tall);
+    -webkit-mask-image: var(--fc-mask-tall);
+  }
+  html[dir="rtl"] .fc-panel {
+    mask-image: var(--fc-mask-tall-rtl);
+    -webkit-mask-image: var(--fc-mask-tall-rtl);
+  }
+  .fc-outline-wide {
+    display: none;
+  }
+  .fc-outline-tall {
+    display: block;
+  }
+  .fc-info {
+    top: 7%;
+    inset-inline-start: 7%;
+    inset-inline-end: 10%;
+  }
+  .fc-badge {
+    bottom: 7%;
+    inset-inline-start: 7%;
+  }
+  .fc-btn {
+    bottom: 5%;
+    inset-inline-end: 5%;
+  }
+}
+
+@media (hover: hover) {
+  .fc:hover .fc-file-l,
+  .fc:focus-visible .fc-file-l {
+    --x: calc(var(--osx) * -1);
+    --y: var(--osy);
+    --r: -18deg;
+  }
+  .fc:hover .fc-file-c,
+  .fc:focus-visible .fc-file-c {
+    --y: var(--ocy);
+  }
+  .fc:hover .fc-file-r,
+  .fc:focus-visible .fc-file-r {
+    --x: var(--osx);
+    --y: var(--osy);
+    --r: 18deg;
+  }
+  .fc:hover .fc-panel,
+  .fc:focus-visible .fc-panel {
+    transform: translateY(-4px);
+  }
+  .fc:hover .fc-shadow::after,
+  .fc:focus-visible .fc-shadow::after {
+    opacity: 1;
+  }
+  .fc:hover .fc-btn,
+  .fc:focus-visible .fc-btn {
+    transform: rotate(-45deg);
+  }
+  html[dir="rtl"] .fc:hover .fc-btn,
+  html[dir="rtl"] .fc:focus-visible .fc-btn {
+    transform: rotate(45deg);
+  }
+}
+
+.fc:active .fc-file-l,
+.fc:active .fc-file-r {
+  --y: calc(var(--osy) + var(--jump));
+}
+
+.fc:active .fc-file-c {
+  --y: calc(var(--ocy) + var(--jump));
+}
+
+/* ============================================================================
+   EXACT ATLAS STORYLINE NEON PROCESS CHAIN + ANIMATED SVG STEP ICONS + LANYARD
+   ============================================================================ */
+.story {
+  position: relative;
+  overflow-x: clip;
+}
+
+.story-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  clip-path: inset(var(--line-top, 0px) -400px -400px -400px);
+  overflow: visible;
+}
+
+.story-line-shadow {
+  fill: none;
+  stroke: rgba(0, 28, 20, 0.45);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.story-line {
+  fill: none;
+  stroke: #e7ff25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.proc {
+  --pad: 20px;
+  --ic: 92px;
+  background:
+    linear-gradient(rgba(249, 249, 249, 0.06) 1px, transparent 0) 0 0 / 80px 80px,
+    linear-gradient(90deg, rgba(249, 249, 249, 0.06) 1px, transparent 0) 0 0 / 80px 80px,
+    linear-gradient(#005840, #00231a);
+  padding: 80px 0 110px;
+  position: relative;
+  overflow-x: clip;
+  container-type: inline-size;
+  color: #f9f9f9;
+}
+
+@media (min-width: 641px) {
+  .proc {
+    --pad: 40px;
+  }
+}
+
+.proc-head {
+  position: relative;
+  z-index: 4;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: var(--pad);
+}
+
+.proc-list {
+  position: relative;
+  z-index: 4;
+  max-width: 1200px;
+  margin: 48px auto 0;
+  padding: 0 var(--pad);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+}
+
+.proc-step {
+  display: grid;
+  grid-template-columns: var(--ic) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.proc-ic {
+  width: var(--ic);
+  aspect-ratio: 1;
+  display: block;
+  position: relative;
+  z-index: 4;
+  transition:
+    opacity 0.35s var(--ease-out),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.4s var(--ease-out);
+}
+
+.proc-ic svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.proc-txt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.proc-txt > * {
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+}
+.proc-txt > :first-child {
+  transition-delay: 0.18s;
+}
+.proc-txt > :nth-child(2) {
+  transition-delay: 0.25s;
+}
+.proc-txt > :nth-child(3) {
+  transition-delay: 0.32s;
+}
+
+.proc-num {
+  font-family: var(--font-mono);
+  color: #e7ff25;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.proc-title {
+  font-family: var(--font-display);
+  color: #f9f9f9;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.proc-desc {
+  color: #b2cdc6;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.pi-ui-text {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.pi-code-text {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+@media (min-width: 1101px) {
+  .proc {
+    aspect-ratio: 1440 / 1560;
+    padding: 0;
+  }
+  .proc-head {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding-inline: 0;
+    top: 6.5%;
+    inset-inline-start: max(40px, calc(50% - 600px));
+    width: calc(52.8% - max(40px, calc(50% - 600px)) - 48px);
+  }
+  .proc-list {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    display: block;
+  }
+  .proc-step {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 0;
+    height: 0;
+    display: block;
+  }
+  .proc-ic {
+    width: 7.64cqw;
+    position: absolute;
+    top: -3.82cqw;
+    left: -3.82cqw;
+  }
+  .proc-txt {
+    width: 19cqw;
+    min-width: 190px;
+    position: absolute;
+    top: 0;
+    transform: translateY(-50%);
+  }
+  .proc-step:first-child .proc-txt {
+    width: 16cqw;
+    min-width: 165px;
+  }
+  .proc-step[data-side="right"] .proc-txt {
+    left: 6.2cqw;
+    text-align: left;
+    align-items: flex-start;
+  }
+  .proc-step[data-side="left"] .proc-txt {
+    right: 6.2cqw;
+    text-align: right;
+    align-items: flex-end;
+  }
+  html[dir="rtl"] .proc-step[data-side="right"] .proc-txt {
+    text-align: right;
+    align-items: flex-start;
+  }
+  html[dir="rtl"] .proc-step[data-side="left"] .proc-txt {
+    text-align: left;
+    align-items: flex-end;
+  }
+  .proc-title {
+    font-size: clamp(22px, 1.95cqw, 29px);
+  }
+  .proc-desc {
+    font-size: 15.5px;
+  }
+}
+
+/* Dormant unlit state before the neon StoryLine reaches each icon */
+.proc[data-anim] .proc-step:not([data-on]) .proc-ic {
+  opacity: 0.46;
+  transform: scale(0.92);
+  filter: grayscale(0.82) brightness(0.76);
+}
+
+.proc[data-anim] .proc-step:not([data-on]) .pi-glow,
+.proc[data-anim] .proc-step:not([data-on]) .pi-rays,
+.proc[data-anim] .proc-step:not([data-on]) .pi-click,
+.proc[data-anim] .proc-step:not([data-on]) .pi-puffs {
+  opacity: 0 !important;
+}
+
+.proc[data-anim] .proc-step:not([data-on]) .pi-link,
+.proc[data-anim] .proc-step:not([data-on]) .pi-check {
+  stroke-dasharray: 46;
+  stroke-dashoffset: 46;
+}
+
+.proc[data-anim] .proc-step:not([data-on]) .pi-handle {
+  transform-box: fill-box;
+  transform-origin: 50%;
+  transform: scale(0);
+}
+
+.proc[data-anim] .proc-step:not([data-on]) .proc-ic-2 .pi-cursor {
+  opacity: 0;
+  transform: translate(-12px, 14px);
+}
+
+.proc[data-anim] .proc-step:not([data-on]) .proc-ic-3 .pi-cursor {
+  opacity: 0;
+  transform: translate(14px, 20px);
+}
+
+.proc[data-anim] .proc-step:not([data-on]) .proc-txt > * {
+  opacity: 0.35;
+  transform: translateY(10px);
+}
+
+/* Energized illuminated state right when the neon line hits the icon */
+@keyframes proc-pulse {
+  50% { transform: scale(1.14); }
+}
+@keyframes pi-glow {
+  0% { opacity: 0; transform: scale(0.7); }
+  40% { opacity: 0.52; transform: scale(1.06); }
+  100% { opacity: 0.34; transform: scale(1); }
+}
+@keyframes pi-bulb-aura {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.46; }
+}
+@keyframes pi-rays {
+  0% { opacity: 0; transform: scale(0.5); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes pi-draw {
+  0% { stroke-dashoffset: 46px; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes pi-cursor-in {
+  0% { opacity: 0; transform: translate(-12px, 14px); }
+  100% { opacity: 1; transform: translate(0); }
+}
+@keyframes pi-click {
+  0% { opacity: 0; transform: translate(14px, 20px); }
+  50% { opacity: 1; transform: translate(0); }
+  62% { transform: scale(0.85); }
+  80% { transform: scale(1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes pi-flash {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0.9; }
+}
+@keyframes pi-pop {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+@keyframes pi-swing {
+  0% { transform: rotate(-14deg); }
+  35% { transform: rotate(10deg); }
+  62% { transform: rotate(-5deg); }
+  84% { transform: rotate(2deg); }
+  100% { transform: rotate(0); }
+}
+@keyframes pi-check {
+  0% { stroke-dashoffset: 46px; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes pi-lift {
+  0% { transform: translateY(14px); }
+  55% { transform: translateY(-6px); }
+  100% { transform: none; }
+}
+@keyframes pi-puffs {
+  0% { opacity: 0; transform: scale(0.4); }
+  100% { opacity: 0.8; transform: scale(1); }
+}
+
+.proc-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: proc-pulse 2.4s ease-in-out infinite;
+}
+
+.proc[data-anim] .proc-step[data-on] .proc-ic-1 {
+  filter: drop-shadow(0 0 18px rgba(231, 255, 37, 0.38));
+}
+.proc[data-anim] .proc-step[data-on] .pi-glow {
+  transform-origin: 60px 50px;
+  opacity: 0.34;
+  animation: pi-glow 0.7s var(--ease-out) both, pi-bulb-aura 2.6s ease-in-out 0.75s infinite;
+}
+.proc[data-anim] .proc-step[data-on] .pi-rays {
+  transform-origin: 60px 50px;
+  opacity: 1;
+  animation: pi-rays 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.proc[data-anim] .proc-step[data-on] .pi-link {
+  stroke-dasharray: 46;
+  animation: pi-draw 0.48s var(--ease-out) 0.1s backwards;
+}
+.proc[data-anim] .proc-step[data-on] .pi-link-2 {
+  animation-delay: 0.3s;
+}
+.proc[data-anim] .proc-step[data-on] .proc-ic-2 .pi-cursor {
+  animation: pi-cursor-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards;
+}
+.proc[data-anim] .proc-step[data-on] .proc-ic-3 .pi-cursor {
+  animation: pi-click 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+}
+.proc[data-anim] .proc-step[data-on] .pi-click {
+  animation: pi-flash 0.5s var(--ease-out) 0.55s backwards;
+}
+.proc[data-anim] .proc-step[data-on] .pi-handle {
+  transform-box: fill-box;
+  transform-origin: 50%;
+  animation: pi-pop 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards;
+}
+.proc[data-anim] .proc-step[data-on] .pi-swing {
+  transform-origin: 60px 0;
+  animation: pi-swing 1.15s ease-out 0.12s;
+}
+.proc[data-anim] .proc-step[data-on] .pi-check {
+  stroke-dasharray: 46;
+  animation: pi-check 0.55s var(--ease-out) 0.2s backwards;
+}
+.proc[data-anim] .proc-step[data-on] .pi-rocket {
+  animation: pi-lift 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+}
+.proc[data-anim] .proc-step[data-on] .pi-puffs {
+  transform-origin: 60px 108px;
+  animation: pi-puffs 0.85s var(--ease-out) 0.15s backwards;
+}
+
+/* Exact Atlas Founder Hanging Lanyard hooked to StoryLine */
+@keyframes fd-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px) scaleY(0.4) rotate(9deg);
+  }
+  45% {
+    opacity: 1;
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fd-fb-ring {
+  opacity: 0;
+  transition: opacity 0.28s var(--ease-out);
+}
+
+.fd-fb[data-out="true"] .fd-fb-ring {
+  opacity: 1;
+}
+
+.fd-fb-hang {
+  transform-origin: top center;
+  opacity: 0;
+  transform: translateY(-30px) scaleY(0.5);
+  transition: opacity 0.3s ease;
+}
+
+.fd-fb[data-out="true"] .fd-fb-hang {
+  opacity: 1;
+  transform: none;
+  animation: fd-drop 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.faq-pocket-front {
+  background: linear-gradient(180deg, rgba(250, 250, 249, 0.96), rgba(255, 255, 255, 0.99));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  mask: var(--faq-mask-ltr) 0 0 / 100% 100% no-repeat;
+  -webkit-mask: var(--faq-mask-ltr) 0 0 / 100% 100% no-repeat;
+}
+
+html[dir="rtl"] .faq-pocket-front {
+  mask: var(--faq-mask-rtl) 0 0 / 100% 100% no-repeat;
+  -webkit-mask: var(--faq-mask-rtl) 0 0 / 100% 100% no-repeat;
+}
+
+/* Signature Lime CTA subtle glow */
+.lime-glow {
+  box-shadow: 0 8px 26px rgba(229, 255, 51, 0.34);
+}
+
+.lime-glow-hover:hover {
+  box-shadow: 0 10px 32px rgba(229, 255, 51, 0.48);
+}
+
+/* Exact Atlas Hero Entrance Animations */
+@keyframes hero-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-hero-rise {
+  animation: hero-rise 0.6s var(--ease-out) both;
+}
+
+/* Marquee animations (direction-aware for LTR & RTL) */
+@keyframes marquee-ltr {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 34s linear infinite;
+}
+
+html[dir="rtl"] .animate-marquee {
+  animation: marquee-rtl 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Descending Care Ticket Stream matching Atlas `care-down` */
+@keyframes care-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-care-down {
+  animation: care-down 16s linear infinite;
+}
+
+/* Floating leads / solutions pill motion */
+@keyframes leads-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-leads-float {
+  animation: leads-float 4.2s ease-in-out infinite;
+}
+
+/* Typing cursor blink */
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* Availability dot ping matching Atlas `fd-ping` */
+@keyframes fd-ping {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.animate-fd-ping {
+  animation: fd-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Hanging ID badge gentle pendulum */
+@keyframes lanyard-sway {
+  0%, 100% {
+    transform: rotate(-3.2deg);
+  }
+  50% {
+    transform: rotate(-1.4deg);
+  }
+}
+
+html[dir="rtl"] .lanyard-badge {
+  animation: lanyard-sway-rtl 7s ease-in-out infinite;
+}
+
+@keyframes lanyard-sway-rtl {
+  0%, 100% {
+    transform: rotate(3.2deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+.lanyard-badge {
+  transform-origin: top center;
+  animation: lanyard-sway 7s ease-in-out infinite;
+}
+
+/* Scroll reveal transition matching Atlas `reveal-up` */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Page fade transition */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.38s var(--ease-out) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-care-down,
+  .animate-leads-float,
+  .animate-cursor,
+  .animate-fd-ping,
+  .animate-hero-rise,
+  .animate-hero-card,
+  .fc-live .fc-file,
+  .hero-gold-sweep,
+  .identity-stagger-1,
+  .identity-stagger-2,
+  .identity-stagger-3,
+  .identity-stagger-4,
+  .identity-stagger-5,
+  .kinetic-role-enter,
+  .lanyard-badge,
+  .page-enter {
+    animation: none !important;
+  }
+  .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
