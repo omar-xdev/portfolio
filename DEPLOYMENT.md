@@ -25,20 +25,18 @@ The workflow file `.github/workflows/deploy-pages.yml` is already configured.
 
 ---
 
-## 3. Custom Domain Setup (Name.com)
+## 3. Custom Domain Setup (`itsomar.dev` on Name.com)
 
-Replace `yourdomain.com` with your actual domain before applying changes.
-
-### A. Add `CNAME` (only after confirming your domain)
-Create `public/CNAME` containing **only** your domain on a single line (no `https://` and no trailing slash):
+### A. `public/CNAME` (already configured)
+`public/CNAME` is already created and contains:
 
 ```text
-yourdomain.com
+itsomar.dev
 ```
 
 ### B. Name.com DNS Records
 
-#### Apex domain (`yourdomain.com` → GitHub Pages)
+#### Apex domain (`itsomar.dev` → GitHub Pages)
 Add four `A` records pointing `@` (blank/root host) to GitHub Pages IPs:
 
 | Type | Host | Answer | TTL |
@@ -57,15 +55,13 @@ Optional IPv6 `AAAA` records:
 | `AAAA` | `@` | `2606:50c0:8002::153` | `300` |
 | `AAAA` | `@` | `2606:50c0:8003::153` | `300` |
 
-#### `www` subdomain (`www.yourdomain.com`)
+#### `www` subdomain (`www.itsomar.dev`)
 | Type | Host | Answer | TTL |
 |------|------|--------|-----|
 | `CNAME` | `www` | `<your-github-username>.github.io` | `300` |
 
-*(If you prefer hosting strictly on a subdomain like `www.yourdomain.com` or `omar.yourdomain.com`, only add the `CNAME` record for that subdomain and put it in `public/CNAME`.)*
-
 ### C. Enable HTTPS in GitHub Pages
-1. Open **Settings → Pages → Custom domain**, enter `yourdomain.com`, and click **Save**.
+1. Open **Settings → Pages → Custom domain**, enter `itsomar.dev`, and click **Save**.
 2. Wait for DNS propagation & certificate issuance (usually 5–30 minutes).
 3. Check **Enforce HTTPS**.
 
@@ -73,7 +69,7 @@ Optional IPv6 `AAAA` records:
 
 ## 4. Verification Checklist
 
-- Confirm `https://<site-url>/` loads with HTTP 200 and valid TLS certificate.
+- Confirm `https://itsomar.dev/` loads with HTTP 200 and valid TLS certificate.
 - Confirm hero image (`assets/omar-hero-cutout.png`) and project showcase images (`src/assets/images/*.jpg`) render without 404s.
 - Test navigation routes (`#/work`, `#/services`, `#/about`, `#/contact`), language toggle (EN/AR), and direct hash URL refresh.
 - Verify no `.env` files or secrets exist in repository commits.
